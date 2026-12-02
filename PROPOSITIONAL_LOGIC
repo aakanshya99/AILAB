@@ -1,0 +1,46 @@
+from itertools import product
+def implies(a, b):
+    return (not a) or b
+def tt_entails(KB, query):
+    symbols = ['P', 'Q', 'R']
+    entailment = True
+
+    print("\nTRUTH TABLE")
+    print("-" * 75)
+    print(f"{'P':^5}{'Q':^5}{'R':^5}{'Q->P':^10}"
+          f"{'P->~Q':^10}{'Q|R':^10}{'KB':^8}{'Query':^8}")
+    print("-" * 75)
+
+    for values in product([False, True], repeat=3):
+        model = dict(zip(symbols, values))
+
+        P = model['P']
+        Q = model['Q']
+        R = model['R']
+
+        # Evaluate individual propositions
+        c1 = implies(Q, P)          # Q -> P
+        c2 = implies(P, not Q)      # P -> NOT Q
+        c3 = Q or R                 # Q OR R
+
+     
+        KB_value = c1 and c2 and c3
+        query_value = query(model)
+
+        print(f"{str(P):^5}{str(Q):^5}{str(R):^5}"
+              f"{str(c1):^10}{str(c2):^10}{str(c3):^10}"
+              f"{str(KB_value):^8}{str(query_value):^8}")
+        if KB_value and not query_value:
+            entailment = False
+
+    print("-" * 75)
+
+    if entailment:
+        print("\nKB ENTAILS THE QUERY: TRUE")
+    else:
+        print("\nKB ENTAILS THE QUERY: FALSE")
+# (Q -> P) AND (P -> NOT Q) AND (Q OR R)
+
+# Query: R
+def query(model):
+    return model['R']
