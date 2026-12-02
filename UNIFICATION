@@ -1,0 +1,42 @@
+def unify(x, y, subst=None):
+    if subst is None:
+        subst = {}
+
+    if x == y:
+        return subst
+
+    if isinstance(x, str) and x.islower():
+        subst[x] = y
+        return subst
+
+    if isinstance(y, str) and y.islower():
+        subst[y] = x
+        return subst
+
+    if isinstance(x, tuple) and isinstance(y, tuple):
+        if x[0] != y[0] or len(x) != len(y):
+            return "FAILURE"
+
+        for a, b in zip(x[1:], y[1:]):
+            subst = unify(a, b, subst)
+
+            if subst == "FAILURE":
+                return "FAILURE"
+
+        return subst
+
+    return "FAILURE"
+
+
+P1 = ("Eats", "x", "Apple")
+P2 = ("Eats", "Riya", "y")
+
+result = unify(P1, P2)
+
+if result != "FAILURE":
+    print("Unification Successful")
+    print("Substitution:", result)
+    print("Expression 1: Eats(Riya, Apple)")
+    print("Expression 2: Eats(Riya, Apple)")
+else:
+    print("Unification Failed")
