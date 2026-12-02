@@ -1,0 +1,31 @@
+def resolution(kb, query):
+    clauses = [set(c.split(" OR ")) for c in kb]
+
+    print("Knowledge Base:", clauses)
+    print("Negated Query: NOT", query)
+
+    clauses.append({"NOT " + query})
+
+    for c1 in clauses:
+        for c2 in clauses:
+            for x in c1:
+                y = "NOT " + x if not x.startswith("NOT ") else x[4:]
+
+                if y in c2:
+                    r = (c1 - {x}) | (c2 - {y})
+                    print("Resolvent:", r)
+
+                    if not r:
+                        print("Empty Clause - PROVED")
+                        return
+
+                    clauses.append(r)
+
+    print("Conclusion Not Proved")
+
+
+n = int(input("Enter number of clauses: "))
+kb = [input("Enter clause: ") for _ in range(n)]
+query = input("Enter query: ")
+
+resolution(kb, query)
